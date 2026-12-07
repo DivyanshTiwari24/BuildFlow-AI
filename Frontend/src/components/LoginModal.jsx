@@ -26,7 +26,7 @@ export default function LoginModal({ isOpen, onClose }) {
           email: user.email,
           avatar: user.photoURL,
         },
-        { idToken },
+        idToken,
         { withCredentials: true }
       );
 

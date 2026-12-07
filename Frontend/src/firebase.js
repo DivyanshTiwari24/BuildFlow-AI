@@ -2,7 +2,7 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "import.meta.env.VITE_FIREBASE_API_KEY",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: "genwebai-e7a4e.firebaseapp.com",
   projectId: "genwebai-e7a4e",
   storageBucket: "genwebai-e7a4e.firebasestorage.app",

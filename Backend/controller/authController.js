@@ -6,13 +6,13 @@ const isProduction = process.env.NODE_ENV === "production";
 const getCookieOptions = () => ({
   httpOnly: true,
   secure: true,
-  sameSite: "none" ,
+  sameSite: "none",
   maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
 });
 
 export const googleAuth = async (req, res) => {
   try {
-    const { name, email, avatar } = req.body;
+    const { Name, email, avatar } = req.body;
 
     if (!email) {
       return res.status(400).json({ message: "Email is required" });
@@ -23,13 +23,13 @@ export const googleAuth = async (req, res) => {
 
     if (!user) {
       user = await User.create({
-        name,
+        Name,
         email: normalizedEmail,
         avatar,
       });
     } else {
       // Optional: keep profile info synced if changed
-      if (name && user.name !== name) user.name = name;
+      if (Name && user.Name !== Name) user.Name = Name;
       if (avatar && user.avatar !== avatar) user.avatar = avatar;
       await user.save();
     }
@@ -42,9 +42,11 @@ export const googleAuth = async (req, res) => {
 
     return res.status(200).json({
       _id: user._id,
-      name: user.name,
+      Name: user.Name,
       email: user.email,
       avatar: user.avatar,
+      credit: user.credit,
+      plan: user.plan,
     });
   } catch (error) {
     console.error("Google auth error:", error);
@@ -57,7 +59,7 @@ export const logout = async (req, res) => {
     res.clearCookie("ToKen", {
       httpOnly: true,
       secure: true,
-      sameSite:"none",
+      sameSite: "none",
     });
 
     return res.status(200).json({ message: "Logged out" });

@@ -266,30 +266,30 @@ RETURN RAW JSON ONLY:
     }
 
     website.conversation.push({
-      role:'user',content:updatePrompt
+      role: 'user', content: updatePrompt
     },
-    {
-      role:'ai',content:cleaned.message
-    })
+      {
+        role: 'ai', content: cleaned.message
+      })
     website.latestCode = cleaned.code
     await website.save()
-    user.credit-=25
+    user.credit -= 25
     return res.status(201).json({
       message: cleaned.message,
-      code:cleaned.code,
+      code: cleaned.code,
       remainingCredits: user.credit,
     })
 
 
-  } catch (error) {}
+  } catch (error) { }
 };
 
-export const gettAll = async (req,res) => {
+export const gettAll = async (req, res) => {
   try {
-    const website = await Website.find({user:req.user._id})
+    const website = await Website.find({ user: req.user._id })
     return res.status(200).json(website)
   } catch (error) {
-    return res.status(400).json({message:`error occuring at getting all website ${error}`})
+    return res.status(400).json({ message: `error occuring at getting all website ${error}` })
   }
 }
 
@@ -297,7 +297,7 @@ export const deploy = async (req, res) => {
   try {
     const website = await Website.findOne({
       _id: req.params.id,
-      user: req.user._id, 
+      user: req.user._id,
     });
 
     if (!website) {
@@ -305,7 +305,7 @@ export const deploy = async (req, res) => {
     }
 
     if (!website.slug) {
-      website.slug = website.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60) +website._id.toString().slice(-5);
+      website.slug = website.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60) + website._id.toString().slice(-5);
     }
 
     website.deployed = true;
@@ -317,7 +317,7 @@ export const deploy = async (req, res) => {
       url: website.deployUrl,
       slug: website.slug,
       deployed: website.deployed,
-    }); 
+    });
   } catch (error) {
     console.error("Deploy website error:", error);
     return res.status(500).json({
@@ -327,19 +327,18 @@ export const deploy = async (req, res) => {
 };
 
 export const getBlogSlug = async (req, res) => {
-    try {
-        const website = await Website.findOne({
-            slug: req.params.slug,
-            user: req.user_id
-        });
+  try {
+    const website = await Website.findOne({
+      slug: req.params.slug,
+    });
 
-        if (!website) {
-            return res.status(400).json({ message: "website not found" });
-        }
-
-        return res.status(200).json(website);
-    } catch (error) {
-        console.log(error);
-        return res.status(500).json({ message: "get by slug website" });
+    if (!website) {
+      return res.status(400).json({ message: "website not found" });
     }
+
+    return res.status(200).json(website);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "get by slug website" });
+  }
 }
