@@ -1,6 +1,6 @@
 import express from "express"
 import isAuth from "../middleware/isAuthMiddleware.js"
-import {generateWebsite , getWebsiteById, changes, gettAll} from "../controller/webController.js"
+import {generateWebsite , getWebsiteById, changes, gettAll,deploy} from "../controller/webController.js"
 
 const websiteRouter = express.Router()
 
