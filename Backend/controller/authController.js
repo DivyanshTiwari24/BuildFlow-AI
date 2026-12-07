@@ -47,6 +47,7 @@ export const googleAuth = async (req, res) => {
       avatar: user.avatar,
       credit: user.credit,
       plan: user.plan,
+      token,
     });
   } catch (error) {
     console.error("Google auth error:", error);

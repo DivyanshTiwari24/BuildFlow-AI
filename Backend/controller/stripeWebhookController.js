@@ -23,10 +23,15 @@ export const stripeWebhook = async (req, res) => {
     const plan = session.metadata?.plan;
 
     if (userId) {
-      await User.findByIdAndUpdate(userId, {
-        $inc: { credit },
-        ...(plan && { plan }),
-      });
+      try {
+        await User.findByIdAndUpdate(userId, {
+          $inc: { credit: credits },
+          ...(plan && { plan }),
+        });
+      } catch (err) {
+        console.error("Failed to update user credits:", err);
+        return res.status(500).json({ message: "Failed to update user credits" });
+      }
     }
   }
 
