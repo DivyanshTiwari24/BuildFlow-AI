@@ -4,7 +4,11 @@ import User from "../models/usermodel.js"
 
 const isAuth = async (req,res,next)=>{
     try {
-        const token = req.cookies.ToKen; // Dekh
+        const authHeader = req.headers.authorization;
+        const bearerToken = authHeader?.startsWith("Bearer ")
+            ? authHeader.split(" ")[1]
+            : null;
+        const token = bearerToken || req.cookies?.ToKen;
         if(!token) return res.status(400).json({message:"token not found"})
 
         const decoded  =  jwt.verify(token,process.env.T_SECR)

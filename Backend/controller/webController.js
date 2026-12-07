@@ -163,18 +163,16 @@ export const generateWebsite = async (req, res) => {
         .status(400)
         .json({ message: "You dont have enough credits(gareeb" });
 
-    const finalPrompt = masterPrompt.replace("USER_PROMPT", prompt);
+    const finalPrompt = masterPrompt.replace("{USER_PROMPT}", prompt);
     let raw = await generatesponse(finalPrompt);
-    let cleaned = null;
-    for (let i = 0; i < 2; i++) {
-      cleaned = await extract(raw);
-      if (!cleaned)
-        raw = await generatesponse(finalPrompt + "\n\nRETURN ONLY RAW JSON");
+    let cleaned = await extract(raw);
+    for (let i = 0; i < 2 && !cleaned?.code; i++) {
+      raw = await generatesponse(finalPrompt + "\n\nRETURN ONLY VALID RAW JSON");
       cleaned = await extract(raw);
     }
-    if (!cleaned.code) {
+    if (!cleaned?.code) {
       console.log("ai return invalid response");
-      res.status(400).json({ message: "ai return invalid response" });
+      return res.status(400).json({ message: "ai return invalid response" });
     }
 
     const website = await Website.create({
@@ -184,7 +182,7 @@ export const generateWebsite = async (req, res) => {
       conversation: [
         {
           role: "ai",
-          content: cleaned.message,
+          content: cleaned.message || "Website generated successfully.",
         },
         {
           role: "user",
@@ -253,35 +251,40 @@ RETURN RAW JSON ONLY:
   "code": "UPDATED FULL HTML"
 }`;
     let raw = await generatesponse(updatePrompt);
-    let cleaned = null;
-    for (let i = 0; i < 2; i++) {
-      cleaned = await extract(raw);
-      if (!cleaned)
-        raw = await generatesponse(updatePrompt + "\n\nRETURN ONLY RAW JSON");
+    let cleaned = await extract(raw);
+    for (let i = 0; i < 2 && !cleaned?.code; i++) {
+      raw = await generatesponse(updatePrompt + "\n\nRETURN ONLY VALID RAW JSON");
       cleaned = await extract(raw);
     }
-    if (!cleaned.code) {
+    if (!cleaned?.code) {
       console.log("ai return invalid response");
-      res.status(400).json({ message: "ai return invalid response" });
+      return res.status(400).json({ message: "ai return invalid response" });
     }
 
-    website.conversation.push({
-      role: 'user', content: updatePrompt
-    },
+    website.conversation.push(
       {
-        role: 'ai', content: cleaned.message
-      })
-    website.latestCode = cleaned.code
-    await website.save()
-    user.credit -= 25
+        role: "user",
+        content: prompt,
+      },
+      {
+        role: "ai",
+        content: cleaned.message || "Website updated successfully.",
+      }
+    );
+    website.latestCode = cleaned.code;
+    await website.save();
+    user.credit -= 25;
+    await user.save();
     return res.status(201).json({
       message: cleaned.message,
       code: cleaned.code,
       remainingCredits: user.credit,
-    })
-
-
-  } catch (error) { }
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ message: `ai returned invalid response ${error}` });
+  }
 };
 
 export const gettAll = async (req, res) => {

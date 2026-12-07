@@ -16,7 +16,7 @@ export const generatesponse = async (prompt) => {
           content: prompt,
         },
       ],
-      max_tokens: 1024,
+      max_tokens: 8192,
       temperature:0.2
     }),
   });
@@ -25,5 +25,8 @@ export const generatesponse = async (prompt) => {
     throw new Error("Openrouter error"+err)
   }
   const data = await res.json()
-  return data.choices[0].message.content
+  if (data.choices?.[0]?.finish_reason === "length") {
+    console.warn("OpenRouter response truncated due to max_tokens");
+  }
+  return data.choices?.[0]?.message?.content
 }
