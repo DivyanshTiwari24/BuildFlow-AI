@@ -296,7 +296,7 @@ export const gettAll = async (req,res) => {
 export const deploy = async (req, res) => {
   try {
     const website = await Website.findOne({
-      _id: req.paramsid,
+      _id: req.params.id,
       user: req.user._id, 
     });
 
@@ -325,3 +325,21 @@ export const deploy = async (req, res) => {
     });
   }
 };
+
+export const getBlogSlug = async (req, res) => {
+    try {
+        const website = await Website.findOne({
+            slug: req.params.slug,
+            user: req.user_id
+        });
+
+        if (!website) {
+            return res.status(400).json({ message: "website not found" });
+        }
+
+        return res.status(200).json(website);
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({ message: "get by slug website" });
+    }
+}
