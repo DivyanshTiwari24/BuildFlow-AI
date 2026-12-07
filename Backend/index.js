@@ -16,24 +16,24 @@ import websiteRouter from "./routes/websiteRoute.js"
 import { stripeWebhook } from "./controller/stripeWebhookController.js";
 import billRouter from "./routes/billRoute.js";
 
-app.use("/api/billing", billRouter);
 
-app.post( "/api/stripe/webhook", express.raw({ type: "application/json" }), stripeWebhook ); //update
+app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), stripeWebhook); //update
 
 app.use(cookieParser())
 app.use(express.json())
 app.use(cors({
-    origin:"https://buildflow-ai-1-egj1.onrender.com",
-    credentials:true, //token not found error na aaye
+    origin: "https://buildflow-ai-1-egj1.onrender.com",
+    credentials: true, //token not found error na aaye
 }))
+app.use("/api/billing", billRouter);
 
-app.use("/api/auth",authRouter)   
-app.use("/api/user",userRouter) 
-app.use("/api/website",websiteRouter) 
+app.use("/api/auth", authRouter)
+app.use("/api/user", userRouter)
+app.use("/api/website", websiteRouter)
 const startServer = async () => {
     try {
         await connectDB()
-        app.listen(port,()=>{
+        app.listen(port, () => {
             console.log(`running at ${port}`)
         })
     } catch (error) {

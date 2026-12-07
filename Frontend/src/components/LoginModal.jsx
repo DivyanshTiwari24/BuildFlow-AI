@@ -31,6 +31,9 @@ export default function LoginModal({ isOpen, onClose }) {
       );
 
       if (res.data) {
+        if (res.data.token) {
+          localStorage.setItem("token", res.data.token);
+        }
         dispatch(setUser(res.data));
         onClose();
       }

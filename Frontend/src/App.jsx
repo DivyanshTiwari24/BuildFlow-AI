@@ -8,8 +8,16 @@ import Editor from "./pages/Editor";
 import LiveSite from "./pages/LiveSite";
 import Pricing from "./pages/Pricing";
 import useGetCurrentUser from "./hooks/useGetCurrentUser";
-
+import axios from "axios";
 export const serverUrl = "https://buildflow-ai-0wuo.onrender.com"
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token && config.url?.startsWith(serverUrl)) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
 
 export default function App() {
   const authLoading = useGetCurrentUser();

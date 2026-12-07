@@ -24,7 +24,7 @@ export const stripeWebhook = async (req, res) => {
 
     if (userId) {
       await User.findByIdAndUpdate(userId, {
-        $inc: { credits },
+        $inc: { credit },
         ...(plan && { plan }),
       });
     }

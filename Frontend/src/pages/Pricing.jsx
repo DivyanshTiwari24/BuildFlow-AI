@@ -82,11 +82,10 @@ export default function Pricing() {
           <motion.div
             key={p.key}
             whileHover={{ y: -6 }}
-            className={`rounded-3xl p-8 border flex flex-col justify-between ${
-              p.popular
+            className={`rounded-3xl p-8 border flex flex-col justify-between ${p.popular
                 ? "bg-zinc-900 border-indigo-500 shadow-2xl shadow-indigo-500/10"
                 : "bg-zinc-950 border-white/10"
-            }`}
+              }`}
           >
             <div>
               <div className="flex justify-between items-center mb-4">
@@ -117,11 +116,10 @@ export default function Pricing() {
             <button
               onClick={() => handleBuy(p.key)}
               disabled={p.key !== "free"}
-              className={`w-full py-3 rounded-xl font-semibold text-xs transition ${
-                p.popular
+              className={`w-full py-3 rounded-xl font-semibold text-xs transition ${p.popular
                   ? "bg-indigo-600 hover:bg-indigo-500 text-white"
                   : "bg-white hover:bg-zinc-200 text-black"
-              } disabled:cursor-not-allowed disabled:opacity-50`}
+                } disabled:cursor-not-allowed disabled:opacity-50`}
             >
               {p.key === "free" ? p.button : "Coming soon"}
             </button>
