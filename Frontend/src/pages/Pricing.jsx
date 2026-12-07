@@ -1,10 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { ArrowLeft, Check } from "lucide-react";
+import axios from "axios";
+import { serverUrl } from "../App";
+import LoginModal from "../components/LoginModal";
 
 export default function Pricing() {
   const navigate = useNavigate();
+  const { userData } = useSelector((state) => state.user);
+  const [loadingPlan, setLoadingPlan] = useState(null);
+  const [error, setError] = useState("");
+  const [openLogin, setOpenLogin] = useState(false);
 
   const plans = [
     {
@@ -49,13 +57,40 @@ export default function Pricing() {
         "Dedicated support",
       ],
       popular: false,
-      button: "Contact Sales",
+      button: "Upgrade to Ultra",
     },
   ];
 
-  const handleBuy = (planKey) => {
+  const handleBuy = async (planKey) => {
+    setError("");
+
+    if (!userData) {
+      setOpenLogin(true);
+      return;
+    }
+
     if (planKey === "free") {
       navigate("/dashboard");
+      return;
+    }
+
+    try {
+      setLoadingPlan(planKey);
+      const res = await axios.post(
+        `${serverUrl}/api/billing`,
+        { planType: planKey },
+        { withCredentials: true }
+      );
+
+      if (res.data?.sessionUrl) {
+        window.location.href = res.data.sessionUrl;
+      } else {
+        setError("Unable to start checkout session.");
+      }
+    } catch (err) {
+      setError(err?.response?.data?.message || "Failed to initiate payment.");
+    } finally {
+      setLoadingPlan(null);
     }
   };
 
@@ -75,6 +110,9 @@ export default function Pricing() {
         <p className="text-zinc-400 text-sm">
           Buy credits once and build anytime.
         </p>
+        {error && (
+          <p className="text-red-400 text-xs mt-4">{error}</p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -115,17 +153,19 @@ export default function Pricing() {
 
             <button
               onClick={() => handleBuy(p.key)}
-              disabled={p.key !== "free"}
-              className={`w-full py-3 rounded-xl font-semibold text-xs transition ${p.popular
+              disabled={loadingPlan !== null}
+              className={`w-full py-3 rounded-xl font-semibold text-xs transition cursor-pointer ${p.popular
                   ? "bg-indigo-600 hover:bg-indigo-500 text-white"
                   : "bg-white hover:bg-zinc-200 text-black"
                 } disabled:cursor-not-allowed disabled:opacity-50`}
             >
-              {p.key === "free" ? p.button : "Coming soon"}
+              {loadingPlan === p.key ? "Redirecting..." : p.button}
             </button>
           </motion.div>
         ))}
       </div>
+
+      <LoginModal isOpen={openLogin} onClose={() => setOpenLogin(false)} />
     </div>
   );
 }
