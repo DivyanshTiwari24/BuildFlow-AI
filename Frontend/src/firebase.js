@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "genweb-fe5c6.firebaseapp.com",
-  projectId: "genweb-fe5c6",
-  storageBucket: "genweb-fe5c6.firebasestorage.app",
-  messagingSenderId: "1010907183455",
-  appId: "1:1010907183455:web:45a53ba742039f22121eea"
+  apiKey: "AIzaSyBDTEOfSUJAlZTOca8bchZWkgcnpSK2E14",
+  authDomain: "genwebai-e7a4e.firebaseapp.com",
+  projectId: "genwebai-e7a4e",
+  storageBucket: "genwebai-e7a4e.firebasestorage.app",
+  messagingSenderId: "767876489658",
+  appId: "1:767876489658:web:bcf92347a9bf0c1f60fd83"
 };
 
 const app = initializeApp(firebaseConfig);
