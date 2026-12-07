@@ -326,7 +326,7 @@ export const deploy = async (req, res) => {
   }
 };
 
-export const getBlogSlug = async (req, res) => {
+export const getBySlug = async (req, res) => {
   try {
     const website = await Website.findOne({
       slug: req.params.slug,
