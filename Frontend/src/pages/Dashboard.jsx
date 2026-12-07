@@ -112,11 +112,10 @@ export default function Dashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
                 whileHover={{ y: -6 }}
-                onClick={() => navigate(`/editor/${w._id}`)}
                 className="cursor-pointer rounded-2xl bg-zinc-900/40 border border-white/10 overflow-hidden hover:border-white/20 transition flex flex-col justify-between"
               >
                 <div>
-                  <div className="h-44 bg-zinc-950 relative overflow-hidden border-b border-white/10">
+                  <div className="h-44 bg-zinc-950 relative overflow-hidden border-b border-white/10" onClick={() => navigate(`/editor/${w._id}`)}>
                     <iframe
                       srcDoc={w.latestCode}
                       title={w.title}
