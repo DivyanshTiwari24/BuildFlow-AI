@@ -11,7 +11,7 @@ export default function LiveSite() {
   useEffect(() => {
     const fetchSite = async () => {
       try {
-        const res = await axios.get(`${serverUrl}/api/website/get-by-slug/${slug}`);
+        const res = await axios.get(`${serverUrl}/api/website/get-by-slug/${id}`);
         if (res.data?.latestCode) {
           setHtml(res.data.latestCode);
         } else {
