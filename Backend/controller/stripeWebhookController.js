@@ -1,5 +1,5 @@
 import stripe from "../config/stripe.js";
-import User from "../models/user.model.js";
+import User from "../models/usermodel.js";
 
 export const stripeWebhook = async (req, res) => {
   let event;
