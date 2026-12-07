@@ -15,7 +15,6 @@ export const billing = async (req, res) => {
     // Create Stripe Checkout Session [4, 5]
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
       line_items: [
         {
           price_data: {
