@@ -2,9 +2,9 @@ import stripe from "../config/stripe.js";
 import User from "../models/usermodel.js";
 
 export const stripeWebhook = async (req, res) => {
-  let event;
   const signature = req.headers["stripe-signature"];
 
+  let event;
   try {
     event = stripe.webhooks.constructEvent(
       req.body,
@@ -12,23 +12,23 @@ export const stripeWebhook = async (req, res) => {
       process.env.STRIPE_WEBHOOK_SECRET
     );
   } catch (error) {
-    console.error("Webhook error:", error);
-    return res.status(500).json({ message: "Webhook error" });
+    console.error("Webhook signature verification failed:", error.message);
+    return res.status(400).json({ message: `Webhook error: ${error.message}` });
   }
 
-  // Handle successful checkout
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    const userId = session.metadata.userId;
-    const credits = Number(session.metadata.credits);
-    const plan = session.metadata.plan;
+    const userId = session.metadata?.userId;
+    const credits = Number(session.metadata?.credits || 0);
+    const plan = session.metadata?.plan;
 
-    // Increment user credits and update subscription plan
-    await User.findByIdAndUpdate(userId, {
-      $inc: { credits: credits },
-      plan: plan,
-    });
-
-    return res.json({ received: true });
+    if (userId) {
+      await User.findByIdAndUpdate(userId, {
+        $inc: { credits },
+        ...(plan && { plan }),
+      });
+    }
   }
-}; 
+
+  return res.status(200).json({ received: true });
+};

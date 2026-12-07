@@ -9,7 +9,7 @@ import LiveSite from "./pages/LiveSite";
 import Pricing from "./pages/Pricing";
 import useGetCurrentUser from "./hooks/useGetCurrentUser";
 
-export const serverUrl = "http://localhost:3030";
+export const serverUrl = (import.meta.env.VITE_API_URL || "http://localhost:3030").replace(/\/+$/, "");
 
 export default function App() {
   const authLoading = useGetCurrentUser();

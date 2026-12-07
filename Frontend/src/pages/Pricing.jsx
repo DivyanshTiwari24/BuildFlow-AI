@@ -99,7 +99,7 @@ export default function Pricing() {
               </div>
 
               <div className="text-3xl font-extrabold mb-2">
-                ${p.price}{" "}
+                ₹{p.price}{" "}
                 <span className="text-xs text-zinc-500 font-normal">/ one-time</span>
               </div>
               <p className="text-xs text-zinc-400 mb-6">{p.desc}</p>

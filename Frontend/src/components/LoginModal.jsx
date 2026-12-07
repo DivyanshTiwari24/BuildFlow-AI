@@ -17,7 +17,7 @@ export default function LoginModal({ isOpen, onClose }) {
     try {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
-
+      const idToken = await user.getIdToken();
       // Fields sent to backend
       const res = await axios.post(
         `${serverUrl}/api/auth/google`,
@@ -26,6 +26,7 @@ export default function LoginModal({ isOpen, onClose }) {
           email: user.email,
           avatar: user.photoURL,
         },
+        { idToken },
         { withCredentials: true }
       );
 
