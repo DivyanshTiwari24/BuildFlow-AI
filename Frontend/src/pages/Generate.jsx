@@ -75,7 +75,7 @@ export default function Generate() {
             <ArrowLeft size={18} />
           </button>
           <span className="font-bold">
-            GenWeb<span className="text-zinc-500">.ai</span>
+            BuildFlow<span className="text-zinc-500">.ai</span>
           </span>
         </div>
       </div>

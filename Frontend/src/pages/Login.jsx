@@ -117,7 +117,7 @@ export default function Login() {
         >
           <Hexagon size={24} className="stroke-[2.2]" />
           <span>
-            GenWeb<span className="text-white/70">.ai</span>
+            BuildFlow<span className="text-white/70">.ai</span>
           </span>
         </button>
 
@@ -146,7 +146,7 @@ export default function Login() {
           >
             <Hexagon size={20} className="stroke-[2.2]" />
             <span>
-              GenWeb<span className="text-zinc-400">.ai</span>
+              BuildFlow<span className="text-zinc-400">.ai</span>
             </span>
           </button>
 

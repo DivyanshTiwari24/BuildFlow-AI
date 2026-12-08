@@ -20,7 +20,7 @@ export const billing = async (req, res) => {
           price_data: {
             currency: "inr",
             product_data: {
-              name: `GenWeb.ai ${planType.toUpperCase()} Plan`,
+              name: `BuildFlow.ai ${planType.toUpperCase()} Plan`,
             },
             unit_amount: plan.price * 100, // Stripe expects amount in smallest currency unit (paise/cents) [6]
           },
