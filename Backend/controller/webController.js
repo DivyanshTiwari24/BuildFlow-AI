@@ -103,28 +103,19 @@ SPA VISIBILITY RULE (MANDATORY)
 --------------------------------------------------
 REQUIRED SPA PAGES
 --------------------------------------------------
-- Choose pages that fit the user's request:
-  - For general business/landing sites: Home, About, Services / Features, Contact
-  - For e-commerce / store / shop sites: Home, Shop / Products, Cart, Checkout (plus About or Contact if appropriate)
+- Home
+- About
+- Services / Features
+- Contact
 
 --------------------------------------------------
-FUNCTIONAL & INTERACTIVE REQUIREMENTS
+FUNCTIONAL REQUIREMENTS
 --------------------------------------------------
 - Navigation must switch pages using JS
 - Active nav state must update
 - Forms must have JS validation
 - Buttons must show hover + active states
 - Smooth section/page transitions
-- NEVER use browser alert(), confirm(), or prompt() (they can be blocked in iframe previews); always use sleek in-page toast notifications, inline badges, or custom modals
-- Every interactive action MUST give immediate visible UI feedback without requiring page navigation
-
---------------------------------------------------
-E-COMMERCE REQUIREMENTS (MANDATORY IF USER ASKS FOR STORE / SHOP / E-COMMERCE)
---------------------------------------------------
-- Persistent Header Cart indicator: ALWAYS display a visible Cart button/link in the navbar with a live total quantity badge (e.g. Cart (0), Cart (1), Cart (2)) that updates immediately on every add, quantity change, remove, or checkout
-- Immediate Add-to-Cart feedback: clicking "Add to Cart" MUST immediately increment the header cart badge AND show visible quantity feedback right on the product card (such as an inline "- qty +" stepper or "In Cart: 1" badge) plus an in-page toast notification
-- Working Cart view/drawer: display added products, image, unit price, working +/- quantity buttons, remove button, empty-cart state, live subtotal, and a prominent "Proceed to Checkout" button
-- Complete Checkout flow: clicking "Proceed to Checkout" opens a working Checkout page/modal with customer/shipping/payment form fields, JS validation, order summary, and a "Place Order" button that clears the cart, resets the header cart badge to 0, and displays an Order Confirmation screen with order ID and summary
 
 --------------------------------------------------
 FINAL SELF-CHECK (MANDATORY)
@@ -159,6 +150,7 @@ ABSOLUTE RULES
 - FORMAT MUST MATCH EXACTLY
 - IF FORMAT IS BROKEN → RESPONSE IS INVALID
 `;
+
 
 export const generateWebsite = async (req, res) => {
   try {
