@@ -64,7 +64,7 @@ export default function Generate() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col justify-between">
+    <div className="min-h-screen bg-transparent text-white flex flex-col justify-between">
       {/* Top Bar */}
       <div className="h-16 border-b border-white/10 px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-4">

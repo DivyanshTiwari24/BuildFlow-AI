@@ -95,7 +95,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-16 max-w-7xl mx-auto">
+    <div className="min-h-screen bg-transparent text-white px-6 py-16 max-w-7xl mx-auto">
       <button
         onClick={() => navigate("/")}
         className="flex items-center gap-2 text-zinc-400 hover:text-white mb-10 text-sm"

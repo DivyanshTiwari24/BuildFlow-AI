@@ -66,7 +66,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-transparent text-white">
       {/* Top Bar */}
       <div className="sticky top-0 z-40 h-16 border-b border-white/10 bg-black/60 backdrop-blur-xl flex items-center justify-between px-6 md:px-12">
         <div className="flex items-center gap-4">
