@@ -7,6 +7,7 @@ import Generate from "./pages/Generate";
 import Editor from "./pages/Editor";
 import LiveSite from "./pages/LiveSite";
 import Pricing from "./pages/Pricing";
+import Login from "./pages/Login";
 import useGetCurrentUser from "./hooks/useGetCurrentUser";
 import axios from "axios";
 export const serverUrl = "https://buildflow-ai-0wuo.onrender.com"
@@ -29,6 +30,10 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route
+          path="/login"
+          element={authLoading ? null : userData ? <Navigate to="/" replace /> : <Login />}
+        />
         <Route
           path="/dashboard"
           element={protectedPage(<Dashboard />)}

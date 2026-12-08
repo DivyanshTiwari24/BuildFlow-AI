@@ -6,14 +6,12 @@ import { Coins, LayoutDashboard, LogOut } from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
 import { setUser } from "../redux/userSlice";
-import LoginModal from "../components/LoginModal";
 
 export default function Home() {
   const { userData } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [openLogin, setOpenLogin] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
   const [websites, setWebsites] = useState([]);
 
@@ -142,7 +140,7 @@ export default function Home() {
             </div>
           ) : (
             <button
-              onClick={() => setOpenLogin(true)}
+              onClick={() => navigate("/login")}
               className="px-5 py-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white text-sm font-medium hover:bg-white hover:text-black transition cursor-pointer"
             >
               Get Started
@@ -192,7 +190,7 @@ export default function Home() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => (userData ? navigate("/dashboard") : setOpenLogin(true))}
+            onClick={() => (userData ? navigate("/dashboard") : navigate("/login"))}
             className="px-8 py-3.5 rounded-full bg-white text-black font-medium text-base hover:bg-white/90 transition shadow-xl cursor-pointer"
           >
             {userData ? "Go to Dashboard" : "Get Started Free"}
@@ -253,8 +251,6 @@ export default function Home() {
       <footer className="border-t border-white/10 py-8 text-center text-xs text-white/50">
         &copy; {new Date().getFullYear()} GenWeb.ai. All rights reserved.
       </footer>
-
-      <LoginModal isOpen={openLogin} onClose={() => setOpenLogin(false)} />
     </div>
   );
 }

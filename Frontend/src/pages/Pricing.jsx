@@ -5,14 +5,12 @@ import { motion } from "motion/react";
 import { ArrowLeft, Check } from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
-import LoginModal from "../components/LoginModal";
 
 export default function Pricing() {
   const navigate = useNavigate();
   const { userData } = useSelector((state) => state.user);
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [error, setError] = useState("");
-  const [openLogin, setOpenLogin] = useState(false);
 
   const plans = [
     {
@@ -65,7 +63,7 @@ export default function Pricing() {
     setError("");
 
     if (!userData) {
-      setOpenLogin(true);
+      navigate("/login", { state: { from: "/pricing" } });
       return;
     }
 
@@ -165,7 +163,6 @@ export default function Pricing() {
         ))}
       </div>
 
-      <LoginModal isOpen={openLogin} onClose={() => setOpenLogin(false)} />
     </div>
   );
 }

@@ -10,6 +10,10 @@ const userschema = new Schema ({
         unique:true,
         required:true
     },
+    password :{
+        type:String,
+        select:false
+    },
     avatar :{
         type:String
     },
