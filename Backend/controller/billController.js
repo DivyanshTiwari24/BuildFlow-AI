@@ -3,7 +3,7 @@ import stripe from "../config/stripe.js";
 
 export const billing = async (req, res) => {
   try {
-    const { planType } = req.body; 
+    const { planType } = req.body;
 
     const userId = req.user._id.toString();
     const plan = PLANS[planType];
@@ -36,7 +36,7 @@ export const billing = async (req, res) => {
       cancel_url: `${process.env.FRONTEND_URL}/pricing`,
     });
 
-    
+
     return res.status(200).json({ sessionUrl: session.url });
 
   } catch (error) {

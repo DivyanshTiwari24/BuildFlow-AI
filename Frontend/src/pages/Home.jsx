@@ -249,7 +249,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-white/10 py-8 text-center text-xs text-white/50">
-        &copy; {new Date().getFullYear()} GenWeb.ai. All rights reserved.
+        &copy; {new Date().getFullYear()} BuildFlow.ai. All rights reserved.
       </footer>
     </div>
   );

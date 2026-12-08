@@ -70,7 +70,7 @@ export default function LoginModal({ isOpen, onClose }) {
         </span>
 
         <h2 className="text-3xl font-semibold mb-3 tracking-tight">
-          Welcome to <span className="text-indigo-400">GenWeb.ai</span>
+          Welcome to <span className="text-indigo-400">BuildFlow.ai</span>
         </h2>
         <p className="text-zinc-400 text-sm mb-8">
           Sign in to generate, customize, and deploy websites with AI.

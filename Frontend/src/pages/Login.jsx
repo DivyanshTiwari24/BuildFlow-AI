@@ -65,7 +65,7 @@ export default function Login() {
     } catch (err) {
       setError(
         err?.response?.data?.message ||
-          (isSignup ? "Unable to create account." : "Invalid email or password.")
+        (isSignup ? "Unable to create account." : "Invalid email or password.")
       );
     } finally {
       setLoading(false);
@@ -130,7 +130,7 @@ export default function Login() {
             in real-time. Clean layouts, responsive code, and one-click deploy.
           </p>
           <p className="text-xs text-white/60">
-            Copyright {new Date().getFullYear()} GenWeb.ai
+            Copyright {new Date().getFullYear()} BuildFlow.ai
           </p>
         </div>
       </div>
@@ -223,13 +223,13 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading || googleLoading}
-              className="w-full h-11 rounded-lg bg-gradient-to-r from-rose-600 via-red-500 to-orange-500 text-white font-medium text-sm shadow-md hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
+              className="w-full h-11 rounded-lg bg-gradient-to-r from-indigo-900 via-purple-700 to-pink-600 text-white font-medium text-sm shadow-md hover:opacity-95 disabled:opacity-50 transition cursor-pointer"
             >
               {loading
                 ? "Please wait..."
                 : isSignup
-                ? "Create account"
-                : "Sign in"}
+                  ? "Create account"
+                  : "Sign in"}
             </button>
           </form>
 
@@ -269,7 +269,7 @@ export default function Login() {
           </button>
 
           <p className="mt-7 text-center text-xs text-zinc-500">
-            {isSignup ? "Already have an account? " : "New to GenWeb.ai? "}
+            {isSignup ? "Already have an account? " : "New to BuildFlow.ai? "}
             <button
               type="button"
               onClick={() => {

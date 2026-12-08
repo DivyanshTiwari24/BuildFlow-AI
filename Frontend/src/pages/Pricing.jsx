@@ -18,7 +18,7 @@ export default function Pricing() {
       name: "Free",
       price: 0,
       credits: 100,
-      desc: "Perfect to explore GenWeb.ai features.",
+      desc: "Perfect to explore BuildFlow.ai features.",
       features: [
         "AI Website Generator",
         "Responsive HTML output",
@@ -119,8 +119,8 @@ export default function Pricing() {
             key={p.key}
             whileHover={{ y: -6 }}
             className={`rounded-3xl p-8 border backdrop-blur-md flex flex-col justify-between ${p.popular
-                ? "bg-white/[0.12] border-white/35 shadow-2xl shadow-black/20"
-                : "bg-white/[0.06] border-white/15"
+              ? "bg-white/[0.12] border-white/35 shadow-2xl shadow-black/20"
+              : "bg-white/[0.06] border-white/15"
               }`}
           >
             <div>
@@ -153,8 +153,8 @@ export default function Pricing() {
               onClick={() => handleBuy(p.key)}
               disabled={loadingPlan !== null}
               className={`w-full py-3 rounded-xl font-semibold text-xs transition cursor-pointer ${p.popular
-                  ? "bg-indigo-600 hover:bg-indigo-500 text-white"
-                  : "bg-white hover:bg-zinc-200 text-black"
+                ? "bg-indigo-600 hover:bg-indigo-500 text-white"
+                : "bg-white hover:bg-zinc-200 text-black"
                 } disabled:cursor-not-allowed disabled:opacity-50`}
             >
               {loadingPlan === p.key ? "Redirecting..." : p.button}
