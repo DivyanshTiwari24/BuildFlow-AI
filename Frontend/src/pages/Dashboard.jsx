@@ -2,9 +2,10 @@ import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Plus, Globe, Check, Share2 } from "lucide-react";
+import { ArrowLeft, Plus, Globe, Check, Share2, ExternalLink } from "lucide-react";
 import axios from "axios";
 import { serverUrl } from "../App";
+import { deployWebsite } from "../utils/deployWebsite";
 
 export default function Dashboard() {
   const { userData } = useSelector((state) => state.user);
@@ -14,6 +15,8 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState(null);
+  const [deployingId, setDeployingId] = useState(null);
+  const [deployError, setDeployError] = useState("");
 
   const fetchWebsites = async () => {
     try {
@@ -35,16 +38,22 @@ export default function Dashboard() {
 
   const handleDeploy = async (e, websiteId) => {
     e.stopPropagation();
+    if (deployingId) return;
+
     try {
-      const res = await axios.get(`${serverUrl}/api/website/deploy/${websiteId}`, {
-        withCredentials: true,
-      });
-      if (res.data?.url) {
-        window.open(res.data.url, "_blank");
-        fetchWebsites();
-      }
+      setDeployingId(websiteId);
+      setDeployError("");
+      await deployWebsite(websiteId);
+      fetchWebsites();
     } catch (err) {
       console.error("Deploy Error:", err);
+      setDeployError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Failed to deploy website."
+      );
+    } finally {
+      setDeployingId(null);
     }
   };
 
@@ -84,6 +93,9 @@ export default function Dashboard() {
         <div className="mb-10">
           <p className="text-sm text-zinc-400">Welcome back,</p>
           <h2 className="text-3xl font-bold">{userData?.Name || "Creator"}</h2>
+          {deployError && (
+            <p className="mt-3 text-xs text-red-400">{deployError}</p>
+          )}
         </div>
 
         {loading ? (
@@ -134,31 +146,44 @@ export default function Dashboard() {
 
                 <div className="p-5 pt-0">
                   {w.deploy ? (
-                    <button
-                      onClick={(e) => handleCopyLink(e, w)}
-                      className={`w-full py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs font-medium border transition ${
-                        copiedId === w._id
-                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                          : "bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10"
-                      }`}
-                    >
-                      {copiedId === w._id ? (
-                        <>
-                          <Check size={14} /> Link Copied!
-                        </>
-                      ) : (
-                        <>
-                          <Share2 size={14} /> Share Link
-                        </>
-                      )}
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={(e) => handleCopyLink(e, w)}
+                        className={`flex-1 py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs font-medium border transition ${
+                          copiedId === w._id
+                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                            : "bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10"
+                        }`}
+                      >
+                        {copiedId === w._id ? (
+                          <>
+                            <Check size={14} /> Link Copied!
+                          </>
+                        ) : (
+                          <>
+                            <Share2 size={14} /> Share Link
+                          </>
+                        )}
+                      </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.open(`${window.location.origin}/site/${w.slug}`, "_blank");
+                        }}
+                        className="p-2.5 rounded-xl bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition"
+                        title="Open Live Site"
+                      >
+                        <ExternalLink size={14} />
+                      </button>
+                    </div>
                   ) : (
                     <button
                       onClick={(e) => handleDeploy(e, w._id)}
-                      className="w-full py-2.5 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600/30 flex items-center justify-center gap-2 text-xs font-medium transition"
+                      disabled={deployingId === w._id}
+                      className="w-full py-2.5 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 hover:bg-indigo-600/30 disabled:opacity-50 flex items-center justify-center gap-2 text-xs font-medium transition"
                     >
                       <Globe size={14} />
-                      <span>Deploy Live</span>
+                      <span>{deployingId === w._id ? "Deploying..." : "Deploy Live"}</span>
                     </button>
                   )}
                 </div>

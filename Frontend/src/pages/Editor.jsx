@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Code2, Monitor, Globe, Send, X } from "lucide-react";
+import { ArrowLeft, Code2, Monitor, Globe, Send, X, Check, Share2 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import Editor from "@monaco-editor/react";
 import axios from "axios";
 import { serverUrl } from "../App";
+import { deployWebsite } from "../utils/deployWebsite";
 
 export default function WebsiteEditor() {
   const { id } = useParams();
@@ -19,6 +20,9 @@ export default function WebsiteEditor() {
   const [showCode, setShowCode] = useState(false);
   const [showFullPreview, setShowFullPreview] = useState(false);
   const [error, setError] = useState("");
+  const [deploying, setDeploying] = useState(false);
+  const [deployError, setDeployError] = useState("");
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   const iframeRef = useRef(null);
 
@@ -86,17 +90,44 @@ export default function WebsiteEditor() {
     }
   };
 
+  const deployedUrl = website?.slug
+    ? `${window.location.origin}/site/${website.slug}`
+    : website?.deployURL || "";
+
   const handleDeploy = async () => {
+    if (deploying) return;
+
     try {
-      const res = await axios.get(`${serverUrl}/api/website/deploy/${id}`, {
-        withCredentials: true,
-      });
-      if (res.data?.url) {
-        window.open(res.data.url, "_blank");
-      }
+      setDeploying(true);
+      setDeployError("");
+      const { liveUrl, data } = await deployWebsite(id);
+      setWebsite((prev) =>
+        prev
+          ? {
+              ...prev,
+              deploy: true,
+              slug: data?.slug || prev.slug,
+              deployURL: liveUrl,
+            }
+          : prev
+      );
     } catch (err) {
       console.error("Deploy error:", err);
+      setDeployError(
+        err?.response?.data?.message ||
+          err?.message ||
+          "Failed to deploy website."
+      );
+    } finally {
+      setDeploying(false);
     }
+  };
+
+  const handleCopyDeployedUrl = () => {
+    if (!deployedUrl) return;
+    navigator.clipboard.writeText(deployedUrl);
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 2000);
   };
 
   if (loading) {
@@ -173,8 +204,13 @@ export default function WebsiteEditor() {
       {/* Right Column: Live Preview & Tools */}
       <main className="flex-1 h-1/2 md:h-full flex flex-col">
         {/* Top Preview Bar */}
-        <div className="h-14 px-4 border-b border-white/10 bg-zinc-950 flex items-center justify-between">
-          <span className="text-xs text-zinc-400">Live Preview</span>
+        <div className="h-14 px-4 border-b border-white/10 bg-zinc-950 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-xs text-zinc-400 shrink-0">Live Preview</span>
+            {deployError && (
+              <span className="text-xs text-red-400 truncate">{deployError}</span>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             <button
@@ -191,12 +227,23 @@ export default function WebsiteEditor() {
             >
               <Monitor size={16} />
             </button>
+            {website?.deploy && deployedUrl && (
+              <button
+                onClick={handleCopyDeployedUrl}
+                className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium flex items-center gap-1.5 text-zinc-300 transition"
+                title="Copy live site link"
+              >
+                {copiedUrl ? <Check size={13} className="text-emerald-400" /> : <Share2 size={13} />}
+                <span>{copiedUrl ? "Copied" : "Copy Link"}</span>
+              </button>
+            )}
             <button
               onClick={handleDeploy}
-              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold flex items-center gap-1.5 transition"
+              disabled={deploying}
+              className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-xs font-semibold flex items-center gap-1.5 transition"
             >
               <Globe size={13} />
-              <span>Deploy</span>
+              <span>{deploying ? "Deploying..." : "Deploy"}</span>
             </button>
           </div>
         </div>
@@ -206,7 +253,7 @@ export default function WebsiteEditor() {
           <iframe
             ref={iframeRef}
             title="preview"
-            sandbox="allow-scripts allow-same-origin allow-forms"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-modals"
             className="w-full h-full border-none"
           />
         </div>
@@ -265,7 +312,7 @@ export default function WebsiteEditor() {
             <iframe
               srcDoc={code}
               title="full-preview"
-              sandbox="allow-scripts allow-same-origin allow-forms"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-modals"
               className="flex-1 w-full border-none bg-white"
             />
           </motion.div>

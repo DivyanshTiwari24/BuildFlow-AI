@@ -103,19 +103,28 @@ SPA VISIBILITY RULE (MANDATORY)
 --------------------------------------------------
 REQUIRED SPA PAGES
 --------------------------------------------------
-- Home
-- About
-- Services / Features
-- Contact
+- Choose pages that fit the user's request:
+  - For general business/landing sites: Home, About, Services / Features, Contact
+  - For e-commerce / store / shop sites: Home, Shop / Products, Cart, Checkout (plus About or Contact if appropriate)
 
 --------------------------------------------------
-FUNCTIONAL REQUIREMENTS
+FUNCTIONAL & INTERACTIVE REQUIREMENTS
 --------------------------------------------------
 - Navigation must switch pages using JS
 - Active nav state must update
 - Forms must have JS validation
 - Buttons must show hover + active states
 - Smooth section/page transitions
+- NEVER use browser alert(), confirm(), or prompt() (they can be blocked in iframe previews); always use sleek in-page toast notifications, inline badges, or custom modals
+- Every interactive action MUST give immediate visible UI feedback without requiring page navigation
+
+--------------------------------------------------
+E-COMMERCE REQUIREMENTS (MANDATORY IF USER ASKS FOR STORE / SHOP / E-COMMERCE)
+--------------------------------------------------
+- Persistent Header Cart indicator: ALWAYS display a visible Cart button/link in the navbar with a live total quantity badge (e.g. Cart (0), Cart (1), Cart (2)) that updates immediately on every add, quantity change, remove, or checkout
+- Immediate Add-to-Cart feedback: clicking "Add to Cart" MUST immediately increment the header cart badge AND show visible quantity feedback right on the product card (such as an inline "- qty +" stepper or "In Cart: 1" badge) plus an in-page toast notification
+- Working Cart view/drawer: display added products, image, unit price, working +/- quantity buttons, remove button, empty-cart state, live subtotal, and a prominent "Proceed to Checkout" button
+- Complete Checkout flow: clicking "Proceed to Checkout" opens a working Checkout page/modal with customer/shipping/payment form fields, JS validation, order summary, and a "Place Order" button that clears the cart, resets the header cart badge to 0, and displays an Order Confirmation screen with order ID and summary
 
 --------------------------------------------------
 FINAL SELF-CHECK (MANDATORY)
@@ -245,6 +254,10 @@ CURRENT CODE:
 ${website.latestCode}
 USER REQUEST:
 ${prompt}
+RULES:
+- Preserve existing design, layout, and working functionality unless asked to change them
+- Return one complete, single-file HTML document compatible with iframe srcdoc (one <style> tag, one <script> tag, no external CSS/JS/fonts)
+- Keep all interactive state in sync (if e-commerce: keep header cart quantity badge, inline product quantity/feedback, cart +/- controls, and checkout flow working cleanly without browser alert/confirm)
 RETURN RAW JSON ONLY:
 {
   "message": "Short confirmation",
@@ -308,18 +321,29 @@ export const deploy = async (req, res) => {
     }
 
     if (!website.slug) {
-      website.slug = website.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60) + website._id.toString().slice(-5);
+      website.slug =
+        (website.title || "site")
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, "")
+          .slice(0, 60) + website._id.toString().slice(-5);
     }
 
-    website.deployed = true;
-    website.deployUrl = `${process.env.FRONTEND_URL}/site/${website.slug}`;
+    const frontendBaseUrl = (
+      process.env.FRONTEND_URL ||
+      req.headers.origin ||
+      "https://buildflow-ai-1-egj1.onrender.com"
+    ).replace(/\/$/, "");
+
+    website.deploy = true;
+    website.deployURL = `${frontendBaseUrl}/site/${website.slug}`;
 
     await website.save();
 
     return res.status(200).json({
-      url: website.deployUrl,
+      url: website.deployURL,
       slug: website.slug,
-      deployed: website.deployed,
+      deploy: website.deploy,
+      deployed: website.deploy,
     });
   } catch (error) {
     console.error("Deploy website error:", error);

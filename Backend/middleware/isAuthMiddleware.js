@@ -8,6 +8,8 @@ const isAuth = async (req,res,next)=>{
         const bearerToken = authHeader?.startsWith("Bearer ")
             ? authHeader.split(" ")[1]
             : null;
+
+            
         const token = bearerToken || req.cookies?.ToKen;
         if(!token) return res.status(400).json({message:"token not found"})
 

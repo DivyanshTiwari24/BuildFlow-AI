@@ -8,7 +8,7 @@ websiteRouter.post("/generate", isAuth, generateWebsite)
 websiteRouter.get("/get-by-id/:id", isAuth, getWebsiteById)
 websiteRouter.post("/update/:id", isAuth, changes)
 websiteRouter.get("/get-all", isAuth, gettAll)
-websiteRouter.get("/deploy", deploy)
+websiteRouter.get("/deploy/:id", isAuth, deploy)
 websiteRouter.get("/get-by-slug/:slug", getBySlug);
 
 export default websiteRouter
