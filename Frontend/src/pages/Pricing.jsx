@@ -120,9 +120,9 @@ export default function Pricing() {
           <motion.div
             key={p.key}
             whileHover={{ y: -6 }}
-            className={`rounded-3xl p-8 border flex flex-col justify-between ${p.popular
-                ? "bg-zinc-900 border-indigo-500 shadow-2xl shadow-indigo-500/10"
-                : "bg-zinc-950 border-white/10"
+            className={`rounded-3xl p-8 border backdrop-blur-md flex flex-col justify-between ${p.popular
+                ? "bg-white/[0.12] border-white/35 shadow-2xl shadow-black/20"
+                : "bg-white/[0.06] border-white/15"
               }`}
           >
             <div>

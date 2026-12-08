@@ -68,7 +68,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-transparent text-white">
       {/* Top Bar */}
-      <div className="sticky top-0 z-40 h-16 border-b border-white/10 bg-black/60 backdrop-blur-xl flex items-center justify-between px-6 md:px-12">
+      <div className="sticky top-0 z-40 h-16 bg-transparent flex items-center justify-between px-6 md:px-12">
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate("/")}
@@ -124,7 +124,7 @@ export default function Dashboard() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
                 whileHover={{ y: -6 }}
-                className="cursor-pointer rounded-2xl bg-zinc-900/40 border border-white/10 overflow-hidden hover:border-white/20 transition flex flex-col justify-between"
+                className="cursor-pointer rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/15 overflow-hidden hover:border-white/30 transition flex flex-col justify-between"
               >
                 <div>
                   <div className="h-44 bg-zinc-950 relative overflow-hidden border-b border-white/10" onClick={() => navigate(`/editor/${w._id}`)}>

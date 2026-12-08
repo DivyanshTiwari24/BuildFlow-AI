@@ -66,7 +66,7 @@ export default function Generate() {
   return (
     <div className="min-h-screen bg-transparent text-white flex flex-col justify-between">
       {/* Top Bar */}
-      <div className="h-16 border-b border-white/10 px-6 md:px-12 flex items-center justify-between">
+      <div className="h-16 px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate("/dashboard")}
@@ -98,7 +98,7 @@ export default function Generate() {
             onChange={(e) => setPrompt(e.target.value)}
             disabled={loading}
             placeholder="e.g. Create a sleek coffee shop landing page with menu, reviews, and dark theme..."
-            className="w-full rounded-2xl bg-zinc-900 border border-white/10 p-5 text-sm placeholder:text-zinc-600 focus:outline-none focus:border-white/30 resize-none"
+            className="w-full rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/20 p-5 text-sm placeholder:text-white/50 focus:outline-none focus:border-white/40 resize-none"
           />
         </div>
 
